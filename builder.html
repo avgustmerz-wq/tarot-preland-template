@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Конструктор config.json — Obsidian Traff</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #121216; color: #f0f0f5; padding: 30px; max-width: 680px; margin: auto; }
+    h1 { font-size: 22px; margin-bottom: 18px; color: #c9a25b; }
+    label { display: block; font-size: 13px; margin: 12px 0 4px; color: #b8b8c8; }
+    input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #1b1b22; color: #fff; font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { margin-top: 20px; width: 100%; padding: 14px; background: #c9a25b; color: #121216; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Конструктор преленда (config.json)</h1>
+  <div class="row">
+    <div><label>Имя мастера</label><input id="name" value="Тамара" /></div>
+    <div><label>Язык (ru/uk/en)</label><input id="lang" value="ru" /></div>
+  </div>
+  <label>Подпись под именем</label><input id="tagline" value="Таролог · Астролог · Нумеролог" />
+  <label>Бейдж (акция)</label><input id="badge" value="-50% на первый расклад" />
+  <label>Заголовок</label><input id="headline" value="Узнайте, что ждёт вас в отношениях и финансах" />
+  <label>Подзаголовок</label><textarea id="subheadline" rows="2">Индивидуальный расклад с разбором вашей ситуации.</textarea>
+  <label>URL фото мастера</label><input id="avatar" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" />
+  <div class="row">
+    <div><label>Мессенджер</label><select id="mType"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option></select></div>
+    <div><label>Номер / @username</label><input id="mTarget" value="393938208009" /></div>
+  </div>
+  <label>Текст сообщения</label><input id="prefill" value="Здравствуйте! Хочу получить расклад." />
+  <label>Текст кнопки</label><input id="btnText" value="Получить расклад" />
+  <div class="row">
+    <div><label>Включить квиз?</label><select id="quizOn"><option value="true">Да</option><option value="false">Нет</option></select></div>
+    <div><label>Акцентный цвет</label><input id="accent" value="#c9a25b" /></div>
+  </div>
+  <label>Варианты квиза (каждый с новой строки)</label>
+  <textarea id="quizOpts" rows="4">Отношения и любовь
+Финансы и работа
+Будущее и предназначение</textarea>
+  <div class="row">
+    <div><label>Meta Pixel ID</label><input id="pixel" placeholder="1234567890" /></div>
+    <div><label>Microsoft Clarity ID</label><input id="clarity" placeholder="abc123" /></div>
+  </div>
+  <div class="row">
+    <div><label>Test Event Code (опц.)</label><input id="testCode" placeholder="TEST12345" /></div>
+    <div><label>Turnstile Site Key (опц.)</label><input id="turnstile" placeholder="0x4AAA..." /></div>
+  </div>
+  <button onclick="downloadConfig()">Скачать config.json</button>
+
+  <script>
+    function downloadConfig() {
+      const cfg = {
+        lang: document.getElementById("lang").value.trim(),
+        practitionerName: document.getElementById("name").value.trim(),
+        tagline: document.getElementById("tagline").value.trim(),
+        headline: document.getElementById("headline").value.trim(),
+        subheadline: document.getElementById("subheadline").value.trim(),
+        badge: document.getElementById("badge").value.trim(),
+        avatarUrl: document.getElementById("avatar").value.trim(),
+        theme: {
+          accent: document.getElementById("accent").value.trim(),
+          bg: "#0e0c13",
+          card: "#171420"
+        },
+        quizEnabled: document.getElementById("quizOn").value === "true",
+        quizQuestion: "Какая сфера вас сейчас волнует больше всего?",
+        quizOptions: document.getElementById("quizOpts").value.split("\n").map(s => s.trim()).filter(Boolean),
+        messenger: {
+          type: document.getElementById("mType").value,
+          target: document.getElementById("mTarget").value.trim(),
+          prefillText: document.getElementById("prefill").value.trim()
+        },
+        buttonText: document.getElementById("btnText").value.trim(),
+        tracking: {
+          pixelId: document.getElementById("pixel").value.trim(),
+          clarityId: document.getElementById("clarity").value.trim(),
+          testEventCode: document.getElementById("testCode").value.trim()
+        },
+        antiBot: {
+          minTimeSeconds: 2.5,
+          requireInteraction: true,
+          turnstileSiteKey: document.getElementById("turnstile").value.trim()
+        }
+      };
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+    }
+  </script>
+</body>
+</html>

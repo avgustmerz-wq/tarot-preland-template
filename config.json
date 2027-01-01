@@ -1,0 +1,38 @@
+{
+  "lang": "ru",
+  "practitionerName": "Тамара",
+  "tagline": "Таролог · Астролог · Нумеролог",
+  "headline": "Узнайте, что ждёт вас в отношениях и финансах в ближайшие 3 месяца",
+  "subheadline": "Точный индивидуальный расклад с разбором вашей ситуации. На первый расклад действует скидка -50%.",
+  "badge": "-50% на первый расклад",
+  "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+  "theme": {
+    "accent": "#c9a25b",
+    "bg": "#0e0c13",
+    "card": "#171420"
+  },
+  "quizEnabled": true,
+  "quizQuestion": "Какая сфера вас сейчас волнует больше всего?",
+  "quizOptions": [
+    "Отношения и любовь",
+    "Финансы и работа",
+    "Предназначение и будущее",
+    "Нужен ответ на конкретный вопрос"
+  ],
+  "messenger": {
+    "type": "whatsapp",
+    "target": "393938208009",
+    "prefillText": "Здравствуйте! Хотел(а) бы получить расклад со скидкой."
+  },
+  "buttonText": "Получить расклад в WhatsApp",
+  "tracking": {
+    "pixelId": "",
+    "clarityId": "",
+    "testEventCode": ""
+  },
+  "antiBot": {
+    "minTimeSeconds": 2.5,
+    "requireInteraction": true,
+    "turnstileSiteKey": ""
+  }
+}
